@@ -1,14 +1,54 @@
-FoodFinder — open index.html or use VS Code Live Server.
-HTML, CSS and plain JavaScript only.
-Real restaurant starter list, researched Dec 4 2026. Prices are approximate item prices, not full meals; check menus. No live API, live hours, or distance calculation. Maps links help check those. Voice requires browser support and permission. Diet labels describe suggested options, not allergy guarantees.
-Sources: restaurant menu links in script.js; Pop’s Pizza listing https://www.corner.inc/place/poqt16rbEtMs ; Goody’s flagel price https://www.ubereats.com/store/goodys-bagels-%26-spreads-greenvale/YxuW0jTkV1myYx4BR_9X_w ; Ben’s hot dog price https://www.seamless.com/menu/bens-kosher-deli-140-wheatley-plz-greenvale/5286288 . Other prices are rough estimates.
+FOODFINDER — ONE CHAT
+=====================
+The original orange and cream chat and voice interface is unchanged.
+Pick a campus and type naturally. There are no mode buttons or announcements.
 
-Mobile app: host the folder on an HTTPS static website (or test on localhost). On iPhone Safari, use Share > Add to Home Screen. On Android Chrome, use the menu > Install app or Add to Home screen when available. The app opens in standalone mode where supported. After a successful online load and service worker installation, the local chatbot can work offline; external maps, menus and voice may need internet. The original restaurant data and conversation logic are unchanged. No native iOS/Android package is included.
+QUICK START — NO KEYS NEEDED
+Open public/index.html using VS Code Live Server (serve public/ as the root).
+The built-in chatbot handles common phrasing, remembers preferences and has
+15 real starter restaurants. Unfamiliar foods can be searched on Google Maps.
+It is not capable of understanding every possible sentence without a model.
 
-UPDATED: Natural conversation mode
----------------------------------
-Option 1 (no key): use Live Server as before. The built-in phrase matching has been expanded, but it is not an AI model.
-Option 2 (AI mode): install Node.js 22 or newer. In VS Code open a terminal in the FoodFinder folder. Copy .env.example to .env, replace your_key_here with your own OpenAI API key (https://platform.openai.com/api-keys), then run:
-  node --env-file=.env server.js
-Open http://localhost:3000 in your browser, NOT the Live Server URL. AI mode is automatically enabled when a key is configured, with a notice in the chat. No npm install is required. API usage may cost money and is separate from ChatGPT subscriptions. Never share the .env file or put the key in script.js. Chat messages and preferences are sent to OpenAI in AI mode. If the API fails the chatbot falls back to built-in replies. To run the server without AI, use node server.js.
-The server listens only on the local computer, for class demonstrations. A public/mobile AI deployment requires a hosted HTTPS backend, authentication and rate limiting before exposing the API. Static hosting still supports the basic chatbot and PWA, not AI mode. The catalog remains the same small set of real places, with no live restaurant API; links help verify missing details. AI may misunderstand, so verify important information. The look, voice controls and mobile CSS are unchanged.
+VERCEL
+1. Push the contents of FoodFinder to GitHub (not .env or secret keys).
+2. Import the repo into Vercel, Framework Preset Other, root directory where
+   vercel.json is located. The configuration supplies the public output.
+3. Deploy. No keys are needed for built-in chat or Maps links.
+4. OPTIONAL: If you already have an OPENAI_API_KEY in Vercel, the same chat
+   automatically uses it behind the scenes. YELP_API_KEY enables live listings.
+   Add these in Vercel Environment Variables and redeploy if desired.
+   Visitors never enter keys or choose a mode. Requests are billed to the
+   account owning the configured keys. Without keys, built-in search is used.
+   Chat requests may go to OpenAI, and search terms/campus to Yelp. Do not
+   share private information. Both services have quotas and usage costs.
+5. Test your public link in a private browser. For public API access, set
+   provider spending controls and Vercel Firewall rate limits. The included
+   per-instance throttle is not a global limit. Never publish API keys.
+   DISABLE_AI=true and redeploy disables OpenAI if needed.
+
+TRY THESE
+- I'm craving a burrito but only have ten bucks (choose campus if asked).
+- What about ramen? / I want empanadas under $10.
+- The second one / How far is it? / What do they have?
+- That's too expensive / Anything closer? / Open late.
+- Change campus / Any diet / Start over.
+
+LIMITATIONS
+Without Yelp, the starter list is finite; Maps opens external searches for
+other foods, not an unlimited in-app database. With Yelp, results depend on
+coverage, API quotas and pagination (up to 240 results per search here).
+Price estimates refer to named items; Yelp tiers are not exact prices.
+Confirm dietary suitability, hours and travel times directly. No live
+allergy, menu-price, or travel-time guarantees. AI may still misunderstand.
+Optional live services need actual keys and deployment testing.
+
+LOCAL SERVER (optional)
+Node.js 22: copy .env.example to .env if using keys, run npm start, and open
+http://localhost:3000. No npm dependencies needed.
+
+FILES
+public/index.html and style.css — same design
+public/script.js — chat, phrase matching and follow-ups
+public/restaurants.js — real starter listings
+public/sw.js and manifest.json — mobile installation support
+api/ and lib/backend.js — optional live services, server-side only
