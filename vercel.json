@@ -14,7 +14,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
+          "value": "no-store, max-age=0, must-revalidate"
         }
       ]
     },
@@ -23,25 +23,25 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
+          "value": "no-store, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/script.js",
+      "source": "/chat-v9.js",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
+          "value": "no-store, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/restaurants.js",
+      "source": "/places-v9.js",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
+          "value": "no-store, max-age=0, must-revalidate"
         }
       ]
     },
@@ -50,7 +50,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
+          "value": "no-store, max-age=0, must-revalidate"
         }
       ]
     }

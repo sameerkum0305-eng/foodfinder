@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const routes = { '/api/chat':require('./api/chat'), '/api/status':require('./api/status'), '/api/restaurants':require('./api/restaurants') };
 const files = {'/':'index.html','/index.html':'index.html','/style.css':'style.css',
-  '/script.js':'script.js','/restaurants.js':'restaurants.js','/sw.js':'sw.js',
+  '/chat-v9.js':'chat-v9.js','/places-v9.js':'places-v9.js','/sw.js':'sw.js',
   '/manifest.json':'manifest.json','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
 const types = {'.html':'text/html','.css':'text/css','.js':'text/javascript', '.json':'application/json','.png':'image/png'};
 http.createServer((req,res) => {
