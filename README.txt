@@ -52,3 +52,10 @@ public/script.js — chat, phrase matching and follow-ups
 public/restaurants.js — real starter listings
 public/sw.js and manifest.json — mobile installation support
 api/ and lib/backend.js — optional live services, server-side only
+
+UPDATE: VERSION 8
+Replace the entire existing deployment with this project and redeploy.
+If you see the old "Hmm, I’m not quite sure" response, refresh your public
+Vercel URL in a private window or remove the old site service worker/cache.
+Type start, start over, reset, restart or new chat to select campus again.
+Common food searches and follow-ups run locally even if OpenAI is configured.
